@@ -1,0 +1,144 @@
+{{#custom_ebooks}}
+
+{{#is_middle_grade}}
+{{> theme_remui_kids/g4g7_sidebar}}
+{{/is_middle_grade}}
+
+<style>
+/* Layout styles - same as other pages */
+.container, .container-fluid, #page, #page-content, .main-inner, #topofscroll {
+    margin: 0 !important; padding: 0 !important; max-width: none !important; width: 100% !important;
+}
+.container { max-width: calc(100vw - 280px) !important; width: calc(100vw - 280px) !important; margin-left: 280px !important; }
+#page, #page-content, .main-inner, #topofscroll { margin-top: 0 !important; padding-top: 0 !important; }
+.container, .container-fluid, body, html { margin-top: 0 !important; padding-top: 0 !important; }
+.g4g7-sidebar { background: #ffffff !important; border-right: 1px solid #e5e7eb !important; }
+.g4g7-nav-content { background: #ffffff !important; }
+
+/* Page Header */
+.ebooks-page-header { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin-bottom: 30px; text-align: center; }
+.ebooks-page-title { font-size: 2.5rem; font-weight: 700; color: #2c3e50; margin: 0 0 15px 0; display: flex; align-items: center; justify-content: center; gap: 15px; }
+.ebooks-page-title i { color: #3498db; font-size: 2.2rem; }
+.ebooks-page-subtitle { font-size: 1.2rem; color: #6c757d; margin: 0; line-height: 1.5; }
+
+{{#is_middle_grade}}
+.ebooks-page-header { background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%); color: white; }
+.ebooks-page-title { color: white; }
+.ebooks-page-title i { color: white; opacity: 0.9; }
+.ebooks-page-subtitle { color: white; opacity: 0.9; }
+{{/is_middle_grade}}
+
+/* Stats */
+.ebooks-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 30px; }
+.stat-card { background: white; border-radius: 15px; padding: 25px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.1); transition: transform 0.3s ease; }
+.stat-card:hover { transform: translateY(-5px); }
+.stat-icon { width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; font-size: 1.5rem; color: white; }
+.stat-icon.blue { background: linear-gradient(135deg, #3498db, #2980b9); }
+.stat-icon.green { background: linear-gradient(135deg, #27ae60, #229954); }
+.stat-icon.orange { background: linear-gradient(135deg, #f39c12, #e67e22); }
+.stat-number { font-size: 2rem; font-weight: 700; color: #2c3e50; margin-bottom: 5px; }
+.stat-label { font-size: 0.9rem; color: #6c757d; font-weight: 500; }
+
+/* E-book Cards */
+.ebook-card { background: white; border-radius: 15px; padding: 25px; margin-bottom: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); transition: transform 0.3s ease; }
+.ebook-card:hover { transform: translateY(-5px); }
+.ebook-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+.ebook-title { font-size: 1.3rem; font-weight: 600; color: #2c3e50; margin: 0; }
+.ebook-course { font-size: 0.9rem; color: #6c757d; background: #f8f9fa; padding: 5px 12px; border-radius: 20px; }
+.ebook-description { color: #6c757d; line-height: 1.6; margin-bottom: 15px; }
+.ebook-icon { width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; color: white; margin-right: 15px; }
+.ebook-icon.blue { background: linear-gradient(135deg, #3498db, #2980b9); }
+.ebook-icon.green { background: linear-gradient(135deg, #27ae60, #229954); }
+.ebook-icon.orange { background: linear-gradient(135deg, #f39c12, #e67e22); }
+.ebook-icon.purple { background: linear-gradient(135deg, #8b5cf6, #7c3aed); }
+</style>
+
+<!-- Page Header -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="ebooks-page-header">
+            <h2 class="ebooks-page-title">
+                <i class="fa fa-book"></i>
+                E-books
+            </h2>
+            <p class="ebooks-page-subtitle">
+                {{#usercohortname}}
+                    Access digital learning materials for {{usercohortname}}
+                {{/usercohortname}}
+                {{^usercohortname}}
+                    Explore your digital learning resources!
+                {{/usercohortname}}
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- E-books Statistics -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="ebooks-stats">
+            <div class="stat-card">
+                <div class="stat-icon blue">
+                    <i class="fa fa-book"></i>
+                </div>
+                <div class="stat-number">{{total_ebooks}}</div>
+                <div class="stat-label">Total E-books</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon green">
+                    <i class="fa fa-check-circle"></i>
+                </div>
+                <div class="stat-number">{{total_ebooks}}</div>
+                <div class="stat-label">Available</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon orange">
+                    <i class="fa fa-download"></i>
+                </div>
+                <div class="stat-number">{{total_ebooks}}</div>
+                <div class="stat-label">Ready to Access</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- E-books Content -->
+<div class="row">
+    <div class="col-12">
+        {{#has_ebooks}}
+            {{#ebooks_data}}
+            <div class="ebook-card">
+                <div class="ebook-header">
+                    <div style="display: flex; align-items: center;">
+                        <div class="ebook-icon {{color}}">
+                            <i class="{{icon}}"></i>
+                        </div>
+                        <div>
+                            <h3 class="ebook-title">{{name}}</h3>
+                            <span class="ebook-course">{{course_name}}</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="ebook-description">{{description}}</p>
+                <a href="{{url}}" class="btn btn-primary" style="background: linear-gradient(135deg, #3498db, #2980b9); border: none; border-radius: 25px; padding: 10px 25px;">
+                    <i class="fa fa-external-link-alt"></i> Access E-book
+                </a>
+            </div>
+            {{/ebooks_data}}
+        {{/has_ebooks}}
+        
+        {{^has_ebooks}}
+        <div class="ebook-card" style="text-align: center; padding: 50px;">
+            <div class="ebook-icon blue" style="margin: 0 auto 20px;">
+                <i class="fa fa-book"></i>
+            </div>
+            <h3 style="color: #2c3e50; margin-bottom: 15px;">No E-books Available</h3>
+            <p style="color: #6c757d; margin: 0;">Check back later for new digital learning materials!</p>
+        </div>
+        {{/has_ebooks}}
+    </div>
+</div>
+
+{{/custom_ebooks}}

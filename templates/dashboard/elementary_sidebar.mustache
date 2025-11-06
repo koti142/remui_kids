@@ -1,0 +1,266 @@
+{{!
+    Elementary Dashboard Sidebar Template for remui_kids theme
+    
+    This template provides the sidebar navigation specifically for Elementary (Grades 1-3) dashboard.
+    It's designed to be kid-friendly with colorful, engaging elements.
+}}
+
+<!-- Elementary Student Sidebar -->
+<div class="elementary-student-sidebar">
+    <nav class="elementary-sidebar-nav">
+        
+        <!-- DASHBOARD Section -->
+        <div class="elementary-nav-section">
+            <div class="elementary-section-title">
+                <span class="elementary-section-bullet blue"></span>
+                DASHBOARD
+            </div>
+            <ul class="elementary-nav-list">
+                <li class="elementary-nav-item">
+                    <a href="{{{dashboardurl}}}" class="elementary-nav-link {{^is_mycourses_page}}{{^is_lessons_page}}{{^is_activities_page}}active{{/is_activities_page}}{{/is_lessons_page}}{{/is_mycourses_page}}">
+                        <i class="fa fa-th-large"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="elementary-nav-item">
+                    <a href="{{{elementary_mycoursesurl}}}" class="elementary-nav-link {{#is_mycourses_page}}active{{/is_mycourses_page}}">
+                        <i class="fa fa-book-open"></i>
+                        <span>My Courses</span>
+                    </a>
+                </li>
+                <li class="elementary-nav-item">
+                    <a href="{{{lessonsurl}}}" class="elementary-nav-link {{#is_lessons_page}}active{{/is_lessons_page}}">
+                        <i class="fa fa-play-circle"></i>
+                        <span>Lessons</span>
+                    </a>
+                </li>
+                <li class="elementary-nav-item">
+                    <a href="{{{activitiesurl}}}" class="elementary-nav-link {{#is_activities_page}}active{{/is_activities_page}}">
+                        <i class="fa fa-chart-line"></i>
+                        <span>Activities</span>
+                    </a>
+                </li>
+                <li class="elementary-nav-item">
+                    <a href="{{{achievementsurl}}}" class="elementary-nav-link {{#is_achievements_page}}active{{/is_achievements_page}}">
+                        <i class="fa fa-trophy"></i>
+                        <span>Achievements</span>
+                    </a>
+                </li>
+                <li class="elementary-nav-item">
+                    <a href="{{{competenciesurl}}}" class="elementary-nav-link">
+                        <i class="fa fa-bullseye"></i>
+                        <span>Competencies</span>
+                    </a>
+                </li>
+                <li class="elementary-nav-item">
+                    <a href="{{{scheduleurl}}}" class="elementary-nav-link {{#is_schedule_page}}active{{/is_schedule_page}}">
+                        <i class="fa fa-calendar"></i>
+                        <span>Schedule</span>
+                    </a>
+                </li>
+                <li class="elementary-nav-item">
+                    <a href="{{{myreportsurl}}}" class="elementary-nav-link {{#is_myreports_page}}active{{/is_myreports_page}}">
+                        <i class="fa fa-file-alt"></i>
+                        <span>My Reports</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- SETTINGS & PROFILE Section -->
+        <div class="elementary-nav-section">
+            <div class="elementary-section-title">
+                <span class="elementary-section-bullet orange"></span>
+                SETTINGS & PROFILE
+            </div>
+            <ul class="elementary-nav-list">
+                <li class="elementary-nav-item">
+                    <a href="{{{settingsurl}}}" class="elementary-nav-link">
+                        <i class="fa fa-cog"></i>
+                        <span>Settings</span>
+                    </a>
+                </li>
+                <li class="elementary-nav-item">
+                    <a href="{{{profileurl}}}" class="elementary-nav-link {{#is_profile_page}}active{{/is_profile_page}}">
+                        <i class="fa fa-user"></i>
+                        <span>Profile</span>
+                    </a>
+                </li>
+                <li class="elementary-nav-item">
+                    <a href="{{{logouturl}}}" class="elementary-nav-link">
+                        <i class="fa fa-sign-out"></i>
+                        <span>Logout</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+    </nav>
+</div>
+
+<!-- Elementary Sidebar CSS -->
+<style>
+/* Elementary Student Sidebar Styles */
+.elementary-student-sidebar {
+    position: fixed;
+    top: 80px;
+    left: 0;
+    width: 280px;
+    height: calc(100vh - 80px);
+    background: #F8F9FA;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.elementary-sidebar-nav {
+    padding: 20px;
+    padding-top: 20px;
+    height: 100%;
+}
+
+/* Navigation Sections */
+.elementary-nav-section {
+    margin-bottom: 30px;
+}
+
+.elementary-section-title {
+    color: #495057;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+    padding: 0 25px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.elementary-section-bullet {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.elementary-section-bullet.blue {
+    background: #007BFF;
+}
+
+.elementary-section-bullet.green {
+    background: #28A745;
+}
+
+.elementary-section-bullet.orange {
+    background: #FD7E14;
+}
+
+.elementary-section-bullet.purple {
+    background: #6F42C1;
+}
+
+/* Navigation List */
+.elementary-nav-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.elementary-nav-item {
+    margin-bottom: 5px;
+}
+
+.elementary-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 25px;
+    color: #6C757D;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.elementary-nav-link:hover {
+    background: rgba(0, 123, 255, 0.1);
+    color: #0056B3;
+    text-decoration: none;
+    transform: translateX(5px);
+}
+
+.elementary-nav-link.active {
+    background: #E0F2F7;
+    color: #0056B3;
+    font-weight: 600;
+}
+
+.elementary-nav-link.active::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: #007BFF;
+}
+
+.elementary-nav-link i {
+    width: 20px;
+    text-align: center;
+    font-size: 1.1rem;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .elementary-student-sidebar {
+        width: 250px;
+    }
+    
+    .elementary-nav-link {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+    
+    .elementary-quick-action-card {
+        padding: 12px;
+    }
+}
+
+@media (max-width: 768px) {
+    .elementary-student-sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        top: 0;
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+    }
+    
+    .elementary-student-sidebar.show {
+        transform: translateX(0);
+    }
+    
+}
+
+/* Scrollbar Styling */
+.elementary-student-sidebar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.elementary-student-sidebar::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.elementary-student-sidebar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 3px;
+}
+
+.elementary-student-sidebar::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.5);
+}
+</style>

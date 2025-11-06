@@ -1,0 +1,137 @@
+{{> theme_remui_kids/dashboard/elementary_sidebar }}
+
+<style>
+.elementary-competencies-page{position:fixed;top:0;left:280px;right:0;bottom:0;background:linear-gradient(135deg,#f5f7fa 0%,#e8ecf4 100%);overflow-y:auto;padding:100px 30px 40px 30px}
+#page-header,.page-context-header,.page-header-headings{display:none!important}
+.comp-header{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);border-radius:20px;padding:30px;margin-bottom:30px;box-shadow:0 10px 30px rgba(102,126,234,.3);display:flex;align-items:center;justify-content:space-between;color:#fff}
+.comp-header-left{display:flex;align-items:center;gap:20px}
+.student-avatar{width:80px;height:80px;border-radius:50%;border:4px solid #fff;overflow:hidden;box-shadow:0 4px 15px rgba(0,0,0,.2)}
+.student-avatar img{width:100%;height:100%;object-fit:cover}
+.student-info h2{font-size:1.8rem;margin:0 0 5px 0;font-weight:700;color:#fff}
+.student-info p{margin:0;opacity:.95;font-size:1rem}
+.progress-widget{text-align:center;background:rgba(255,255,255,.15);backdrop-filter:blur(10px);padding:20px;border-radius:15px;min-width:150px}
+.progress-circle{font-size:3rem;font-weight:800;margin-bottom:5px;text-shadow:0 2px 10px rgba(0,0,0,.2)}
+.progress-label{font-size:.9rem;opacity:.9}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-bottom:30px}
+.stat-card{background:#fff;border-radius:15px;padding:25px;box-shadow:0 4px 15px rgba(0,0,0,.08);transition:all .3s ease;border-left:4px solid;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;height:180px;width:100%}
+.stat-card:hover{transform:translateY(-5px);box-shadow:0 8px 25px rgba(0,0,0,.12)}
+.stat-card.total{border-left-color:#667eea}
+.stat-card.completed{border-left-color:#43e97b}
+.stat-card.progress{border-left-color:#ffa726}
+.stat-card.notstarted{border-left-color:#e0e0e0}
+.stat-icon{width:50px;height:50px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:15px;flex-shrink:0}
+.stat-card.total .stat-icon{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:#fff}
+.stat-card.completed .stat-icon{background:linear-gradient(135deg,#43e97b 0%,#38f9d7 100%);color:#fff}
+.stat-card.progress .stat-icon{background:linear-gradient(135deg,#ffa726 0%,#ff6f00 100%);color:#fff}
+.stat-card.notstarted .stat-icon{background:linear-gradient(135deg,#e0e0e0 0%,#bdbdbd 100%);color:#fff}
+.stat-content{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;text-align:center;width:100%}
+.stat-value{font-size:2rem;font-weight:800;color:#2c3e50;margin:0 0 8px 0;line-height:1;padding:0}
+.stat-label{font-size:.9rem;color:#7f8c8d;font-weight:600;line-height:1.3;margin:0;padding:0}
+.framework-card{background:#fff;border-radius:20px;padding:30px;box-shadow:0 4px 15px rgba(0,0,0,.08);margin-bottom:25px;transition:all .3s ease;border:2px solid transparent;width:100%}
+.framework-card:hover{border-color:#667eea;box-shadow:0 8px 25px rgba(0,0,0,.12)}
+.framework-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px;padding-bottom:20px;border-bottom:2px solid #f8f9fa;flex-wrap:wrap;gap:15px}
+.framework-title{font-size:1.5rem;font-weight:700;color:#2c3e50;margin:0;display:flex;align-items:center;gap:15px}
+.framework-icon{width:50px;height:50px;border-radius:12px;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.5rem}
+.framework-progress-info{text-align:right}
+.framework-progress-label{font-size:.85rem;color:#7f8c8d;margin-bottom:5px}
+.framework-progress-value{font-size:1.3rem;font-weight:800;color:#667eea}
+.framework-progress-bar{height:8px;background:#e9ecef;border-radius:4px;overflow:hidden;margin-top:8px}
+.framework-progress-fill{height:100%;background:linear-gradient(90deg,#667eea 0%,#764ba2 100%);border-radius:4px;transition:width .8s ease}
+.competencies-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;align-items:stretch}
+.competency-item{background:linear-gradient(135deg,#f8f9ff 0%,#e3f2fd 100%);border-radius:12px;padding:20px;transition:all .3s ease;border-left:4px solid;display:flex;flex-direction:column;min-height:140px;height:100%}
+.competency-item.completed{border-left-color:#43e97b;background:linear-gradient(135deg,#e8f5e9 0%,#c8e6c9 100%)}
+.competency-item.in_progress{border-left-color:#ffa726;background:linear-gradient(135deg,#fff3e0 0%,#ffe0b2 100%)}
+.competency-item.not_started{border-left-color:#e0e0e0;background:linear-gradient(135deg,#fafafa 0%,#f5f5f5 100%)}
+.competency-item:hover{transform:translateY(-3px);box-shadow:0 4px 15px rgba(102,126,234,.2)}
+.competency-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;flex-shrink:0;min-height:60px}
+.competency-name{font-weight:700;color:#2c3e50;font-size:1.05rem;flex:1;margin-right:10px;line-height:1.3;word-wrap:break-word;overflow-wrap:break-word;hyphens:auto}
+.competency-status{padding:4px 12px;border-radius:8px;font-size:.8rem;font-weight:700;text-transform:uppercase;white-space:nowrap;flex-shrink:0}
+.status-completed{background:#43e97b;color:#fff}
+.status-in_progress{background:#ffa726;color:#fff}
+.status-not_started{background:#e0e0e0;color:#666}
+.competency-progress-wrapper{margin-top:auto;padding-top:12px}
+.competency-progress-bar{height:6px;background:rgba(255,255,255,.7);border-radius:3px;overflow:hidden}
+.competency-progress-fill{height:100%;border-radius:3px;transition:width .8s ease}
+.competency-item.completed .competency-progress-fill{background:#43e97b}
+.competency-item.in_progress .competency-progress-fill{background:#ffa726}
+.competency-item.not_started .competency-progress-fill{background:#e0e0e0}
+.competency-proficiency{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:.85rem}
+.proficiency-label{color:#7f8c8d;font-weight:600}
+.proficiency-value{color:#667eea;font-weight:800}
+.empty-state{text-align:center;padding:60px 20px;background:#fff;border-radius:20px;box-shadow:0 4px 15px rgba(0,0,0,.08)}
+.empty-state i{font-size:4rem;color:#e0e0e0;margin-bottom:20px}
+.empty-state h3{color:#2c3e50;font-size:1.8rem;margin-bottom:15px}
+.empty-state p{color:#7f8c8d;font-size:1rem;margin-bottom:25px}
+.data-source-badge{position:fixed;bottom:20px;right:20px;background:linear-gradient(135deg,#43e97b 0%,#38f9d7 100%);color:#fff;padding:10px 20px;border-radius:12px;font-size:.85rem;font-weight:700;box-shadow:0 4px 15px rgba(67,233,123,.3);z-index:1000;display:flex;align-items:center;gap:8px}
+.data-source-badge.mock{background:linear-gradient(135deg,#ffa726 0%,#ff6f00 100%);box-shadow:0 4px 15px rgba(255,167,38,.3)}
+.data-source-badge i{font-size:1rem}
+@media(max-width:1200px){.stats-grid{grid-template-columns:repeat(2,1fr)}.competencies-grid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}.stat-card{height:160px}}
+@media(max-width:768px){.elementary-competencies-page{left:0;padding:20px 15px}.comp-header{flex-direction:column;text-align:center;gap:20px}.comp-header-left{flex-direction:column}.stats-grid{grid-template-columns:repeat(2,1fr)}.competencies-grid{grid-template-columns:1fr}.stat-card{height:150px}}
+@media(max-width:480px){.stats-grid{grid-template-columns:1fr}.stat-card{height:140px}}
+</style>
+
+<div class="elementary-competencies-page">
+<div class="comp-header">
+<div class="comp-header-left">
+<div class="student-avatar"><img src="{{student_picture_url}}" alt="{{student_fullname}}"></div>
+<div class="student-info"><h2>{{student_fullname}}</h2>
+<p>Learning Skills & Competencies</p>
+<p>{{user_cohort_name}}</p></div></div>
+<div class="progress-widget"><div class="progress-circle">{{overall_progress}}%</div>
+<div class="progress-label">Overall Progress</div></div></div>
+
+<div class="stats-grid">
+<div class="stat-card total"><div class="stat-icon"><i class="fa fa-certificate"></i></div>
+<div class="stat-content"><div class="stat-value">{{total_competencies}}</div><div class="stat-label">Total Competencies</div></div></div>
+<div class="stat-card completed"><div class="stat-icon"><i class="fa fa-check-circle"></i></div>
+<div class="stat-content"><div class="stat-value">{{completed_competencies}}</div><div class="stat-label">Completed</div></div></div>
+<div class="stat-card progress"><div class="stat-icon"><i class="fa fa-hourglass-half"></i></div>
+<div class="stat-content"><div class="stat-value">{{in_progress_competencies}}</div><div class="stat-label">In Progress</div></div></div>
+<div class="stat-card notstarted"><div class="stat-icon"><i class="fa fa-circle-o"></i></div>
+<div class="stat-content"><div class="stat-value">{{not_started_competencies}}</div><div class="stat-label">Not Started</div></div></div>
+        </div>
+        
+    {{#has_competencies}}
+{{#competencies_data}}
+<div class="framework-card">
+<div class="framework-header">
+<div class="framework-title"><div class="framework-icon"><i class="fa fa-graduation-cap"></i></div>
+{{name}}</div>
+<div class="framework-progress-info">
+<div class="framework-progress-label">Framework Progress</div>
+<div class="framework-progress-value">{{completed_count}}/{{total_competencies}}</div>
+<div class="framework-progress-bar" style="width:150px"><div class="framework-progress-fill" style="width:{{framework_progress}}%"></div></div></div></div>
+
+<div class="competencies-grid">
+                {{#competencies}}
+<div class="competency-item {{status}}">
+                    <div class="competency-header">
+<div class="competency-name">{{name}}</div>
+<div class="competency-status status-{{status}}">{{status_label}}</div></div>
+<div class="competency-progress-wrapper">
+<div class="competency-progress-bar"><div class="competency-progress-fill" style="width:{{progress}}%"></div></div>
+<div class="competency-proficiency">
+<span class="proficiency-label">Proficiency Level</span>
+<span class="proficiency-value">{{proficiency_level}}%</span></div></div></div>
+                {{/competencies}}
+</div></div>
+{{/competencies_data}}
+    {{/has_competencies}}
+
+    {{^has_competencies}}
+<div class="empty-state"><i class="fa fa-certificate"></i>
+<h3>No Competencies Yet</h3>
+<p>Your competencies and learning skills will appear here once assigned by your teacher.</p></div>
+    {{/has_competencies}}
+
+{{#data_source_info}}
+<div class="data-source-badge{{^is_real_data}} mock{{/is_real_data}}">
+<i class="fa fa-{{#is_real_data}}database{{/is_real_data}}{{^is_real_data}}flask{{/is_real_data}}"></i>
+<span>{{#is_real_data}}Real Data from {{total_frameworks}} Sources{{/is_real_data}}{{^is_real_data}}Demo Data{{/is_real_data}}</span>
+</div>
+{{/data_source_info}}
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded',()=>{setTimeout(()=>{const progressBars=document.querySelectorAll('.framework-progress-fill, .competency-progress-fill');progressBars.forEach(bar=>{const width=bar.style.width;bar.style.width='0%';setTimeout(()=>{bar.style.width=width},100)})},300)});
+</script>

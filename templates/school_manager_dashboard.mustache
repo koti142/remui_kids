@@ -1,0 +1,2150 @@
+{{!
+    School Manager Dashboard Template
+    Main dashboard interface for school managers/company managers with default navigation
+}}
+
+{{> theme_remui_kids/common_start}}
+
+<!-- Required by Moodle - Main content placeholder (hidden for custom dashboard) -->
+<div style="display: none;">
+    {{{ output.main_content }}}
+</div>
+
+<!-- School Manager Sidebar -->
+{{> theme_remui_kids/school_manager_sidebar}}
+
+<!-- Main Content Area with sidebar -->
+<div class="school-manager-main-content">
+<div class="school-dashboard-container">
+    <!-- Summary Statistics Cards -->
+    <div class="summary-section">
+        <h2 class="section-title">Summary</h2>
+    <div class="stats-grid">
+        <!-- Total Teachers Card -->
+        <div class="stat-card teachers-card">
+            <div class="stat-content">
+                <h3 class="stat-number" id="total-teachers">{{total_teachers}}</h3>
+                <!-- Updated: {{timestamp}} -->
+                <!-- DEBUG: Total teachers count is {{total_teachers}} -->
+                <!-- DEBUG: Template received total_teachers = {{total_teachers}} -->
+                <p class="stat-label">TOTAL TEACHERS</p>
+                <div class="stat-trend">
+                    <span class="trend-arrow">↑</span>
+                    <span class="trend-text">Active</span>
+                </div>
+            </div>
+            <div class="stat-icon">
+                <i class="fa fa-chalkboard-teacher"></i>
+            </div>
+            <div class="stat-action">
+                <a href="{{{config.wwwroot}}}/theme/remui_kids/admin/teachers_list.php" class="stat-link">
+                    <i class="fa fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Total Students Card -->
+        <div class="stat-card students-card">
+            <div class="stat-content">
+                <h3 class="stat-number" id="total-students">{{#total_students}}{{total_students}}{{/total_students}}{{^total_students}}0{{/total_students}}</h3>
+                <!-- DEBUG: Total students count is {{total_students}} -->
+                <!-- DEBUG: Template received total_students = {{total_students}} -->
+                <p class="stat-label">TOTAL STUDENTS</p>
+                <div class="stat-trend">
+                    <span class="trend-arrow">↑</span>
+                    <span class="trend-text">Active</span>
+                </div>
+            </div>
+            <div class="stat-icon">
+                <i class="fa fa-user-graduate"></i>
+            </div>
+            <div class="stat-action">
+                <a href="{{{config.wwwroot}}}/user/index.php" class="stat-link">
+                    <i class="fa fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Courses Card -->
+        <div class="stat-card courses-card">
+            <div class="stat-content">
+                <h3 class="stat-number" id="total-courses">{{total_courses}}</h3>
+                <!-- DEBUG: Template received total_courses = {{total_courses}} -->
+                <p class="stat-label">AVAILABLE COURSES</p>
+                <div class="stat-trend">
+                    <span class="trend-arrow">↑</span>
+                    <span class="trend-text">Active</span>
+                </div>
+            </div>
+            <div class="stat-icon">
+                <i class="fa fa-file-alt"></i>
+            </div>
+            <div class="stat-action">
+                <a href="{{{config.wwwroot}}}/theme/remui_kids/admin/courses.php" class="stat-link">
+                    <i class="fa fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Enrollments Card -->
+        <div class="stat-card enrollments-card">
+            <div class="stat-content">
+                <h3 class="stat-number" id="active-enrollments">{{active_enrollments}}</h3>
+                <!-- DEBUG: Template received active_enrollments = {{active_enrollments}} -->
+                <p class="stat-label">ACTIVE ENROLLMENTS</p>
+                <div class="stat-trend">
+                    <span class="trend-arrow">↑</span>
+                    <span class="trend-text">Current</span>
+                </div>
+            </div>
+            <div class="stat-icon">
+                <i class="fa fa-user-plus"></i>
+            </div>
+            <div class="stat-action">
+                <a href="{{{config.wwwroot}}}/theme/remui_kids/admin/enrollments.php" class="stat-link">
+                    <i class="fa fa-arrow-right"></i>
+                </a>
+            </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions Section -->
+    <div class="quick-actions-section">
+        <div class="actions-grid">
+            <div class="action-card">
+                <div class="action-icon">
+                    <i class="fa fa-user-plus"></i>
+                </div>
+                <h3 class="action-title">Add Teacher</h3>
+                <p class="action-description">Add new teachers to your school</p>
+                
+                <!-- Only Add Teacher card has a link -->
+                <a href="{{{config.wwwroot}}}/theme/remui_kids/school_manager/add_teacher.php?v={{timestamp}}" class="add-teacher-btn" id="add-teacher-link">
+                    Add Teacher
+                </a>
+            </div>
+
+            <div class="action-card">
+                <div class="action-icon">
+                    <i class="fa fa-user-graduate"></i>
+                </div>
+                <h3 class="action-title">Add Student</h3>
+                <p class="action-description">Add students to your school</p>
+                <div class="action-link">
+                    <a href="{{{config.wwwroot}}}/theme/remui_kids/school_manager/add_student.php">
+                        Add Student
+                    </a>
+                </div>
+            </div>
+
+            <div class="action-card">
+                <div class="action-icon">
+                    <i class="fa fa-book-open"></i>
+                </div>
+                <h3 class="action-title">View Courses</h3>
+                <p class="action-description">View and manage available courses</p>
+                <div class="action-link">
+                    <a href="{{{config.wwwroot}}}/theme/remui_kids/course_management.php">
+                        View Courses
+                    </a>
+                </div>
+            </div>
+
+            <div class="action-card">
+                <div class="action-icon">
+                    <i class="fa fa-chart-bar"></i>
+                </div>
+                <h3 class="action-title">View Reports</h3>
+                <p class="action-description">Access detailed analytics and reports</p>
+                <div class="action-link">
+                    <a href="{{{config.wwwroot}}}/theme/remui_kids/userreport.php">
+                        View Reports
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Competency Development and Teacher Engagement Section -->
+    <div class="competency-engagement-section">
+        <div class="competency-engagement-grid">
+            <!-- Competency Development Section -->
+            <div class="competency-container">
+                <div class="competency-header">
+                    <h2 class="competency-title">Competency Development</h2>
+                </div>
+                
+                <div class="competency-list">
+                    <div class="competency-item">
+                        <div class="competency-info">
+                            <span class="competency-name">Pedagogical Skills</span>
+                            <span class="competency-percentage">76%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill progress-green" style="width: 76%"></div>
+                </div>
+            </div>
+
+                    <div class="competency-item">
+                        <div class="competency-info">
+                            <span class="competency-name">Digital Literacy</span>
+                            <span class="competency-percentage">68%</span>
+                </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill progress-blue" style="width: 68%"></div>
+                </div>
+            </div>
+
+                    <div class="competency-item">
+                        <div class="competency-info">
+                            <span class="competency-name">Student Assessment</span>
+                            <span class="competency-percentage">82%</span>
+                </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill progress-purple" style="width: 82%"></div>
+                </div>
+            </div>
+                    
+                    <div class="competency-item">
+                        <div class="competency-info">
+                            <span class="competency-name">Classroom Management</span>
+                            <span class="competency-percentage">91%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill progress-orange" style="width: 91%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="competency-item">
+                        <div class="competency-info">
+                            <span class="competency-name">Curriculum Design</span>
+                            <span class="competency-percentage">64%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill progress-red" style="width: 64%"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="competency-footer">
+                    <a href="#" class="view-detailed-report">View detailed competency report →</a>
+                </div>
+            </div>
+            
+            <!-- Teacher Engagement Section -->
+            <div class="engagement-container">
+                <div class="engagement-header">
+                    <h2 class="engagement-title">Teacher Engagement</h2>
+                </div>
+                
+                <div class="engagement-chart">
+                    <div class="chart-placeholder">
+                        <div class="chart-icon">
+                            <i class="fa fa-clock"></i>
+                        </div>
+                        <p class="chart-text">Engagement metrics by training format</p>
+                    </div>
+                </div>
+                
+                <div class="engagement-metrics">
+                    <div class="metric-item metric-blue">
+                        <div class="metric-percentage">84%</div>
+                        <div class="metric-label">ILT</div>
+                    </div>
+                    
+                    <div class="metric-item metric-purple">
+                        <div class="metric-percentage">76%</div>
+                        <div class="metric-label">VILT</div>
+                    </div>
+                    
+                    <div class="metric-item metric-yellow">
+                        <div class="metric-percentage">62%</div>
+                        <div class="metric-label">Self-Paced</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Calendar and Upcoming Sessions Section -->
+    <div class="calendar-sessions-section">
+        <div class="calendar-sessions-grid">
+            <!-- Calendar Section -->
+            <div class="calendar-container">
+                <div class="calendar-header">
+                    <h2 class="calendar-title">Calendar</h2>
+                    <div class="calendar-navigation">
+                        <button class="nav-btn" onclick="changeWeek(-1)">‹</button>
+                        <span class="current-week">May 5 - 11, 2025</span>
+                        <button class="nav-btn" onclick="changeWeek(1)">›</button>
+                        <button class="today-btn" onclick="goToToday()">Today</button>
+                    </div>
+                    <div class="view-toggles">
+                        <button class="view-toggle active" data-view="week">Week</button>
+                        <button class="view-toggle" data-view="month">Month</button>
+                        <button class="view-toggle" data-view="list">List</button>
+                    </div>
+                </div>
+                
+                <div class="calendar-week-view">
+                    <div class="week-header">
+                        <div class="day-header">MON 5</div>
+                        <div class="day-header">TUE 6</div>
+                        <div class="day-header">WED 7</div>
+                        <div class="day-header">THU 8</div>
+                        <div class="day-header selected">FRI 9</div>
+                        <div class="day-header">SAT 10</div>
+                        <div class="day-header">SUN 11</div>
+                    </div>
+                    
+                    <div class="week-events">
+                        <div class="day-events">
+                            <div class="event-item event-blue">
+                                <div class="event-time">9:00 - 11:00</div>
+                                <div class="event-title">Digital Learning Basics</div>
+                            </div>
+                        </div>
+                        <div class="day-events">
+                            <div class="event-item event-purple">
+                                <div class="event-time">13:00 - 15:00</div>
+                                <div class="event-title">Assessment Design</div>
+                            </div>
+                        </div>
+                        <div class="day-events"></div>
+                        <div class="day-events">
+                            <div class="event-item event-green">
+                                <div class="event-time">10:00 - 12:00</div>
+                                <div class="event-title">Classroom Management</div>
+                            </div>
+                            <div class="event-item event-yellow">
+                                <div class="event-time">14:00 - 16:00</div>
+                                <div class="event-title">Mentoring Session</div>
+                            </div>
+                        </div>
+                        <div class="day-events">
+                            <div class="event-item event-blue">
+                                <div class="event-time">9:00 - 12:00</div>
+                                <div class="event-title">Advanced Digital Assessment</div>
+                            </div>
+                        </div>
+                        <div class="day-events">
+                            <div class="event-item event-red">
+                                <div class="event-time">11:00 - 13:00</div>
+                                <div class="event-title">Trainer Development</div>
+                            </div>
+                        </div>
+                        <div class="day-events"></div>
+                    </div>
+                </div>
+                
+                <div class="calendar-footer">
+                    <a href="#" class="view-full-schedule">View full schedule →</a>
+                </div>
+            </div>
+            
+            <!-- Upcoming Sessions Section -->
+            <div class="upcoming-sessions-container">
+                <div class="sessions-header">
+                    <h2 class="sessions-title">Upcoming Sessions</h2>
+                </div>
+                
+                <div class="sessions-list">
+                    <div class="session-item">
+                        <div class="session-bar session-blue"></div>
+                        <div class="session-content">
+                            <h4 class="session-title">Advanced Digital Assessment</h4>
+                            <div class="session-details">
+                                <span class="session-date">May 9, 2025</span>
+                                <span class="session-time">9:00 - 12:00</span>
+                                <span class="session-location">Room 204</span>
+                            </div>
+                            <div class="session-enrollment">28 trainees enrolled</div>
+                            <a href="#" class="session-link">View details</a>
+                        </div>
+                    </div>
+                    
+                    <div class="session-item">
+                        <div class="session-bar session-red"></div>
+                        <div class="session-content">
+                            <h4 class="session-title">Trainer Development Workshop</h4>
+                            <div class="session-details">
+                                <span class="session-date">May 11, 2025</span>
+                                <span class="session-time">11:00 - 13:00</span>
+                                <span class="session-location">Virtual</span>
+                            </div>
+                            <div class="session-enrollment">12 trainees enrolled</div>
+                            <a href="#" class="session-link">View details</a>
+                        </div>
+                    </div>
+                    
+                    <div class="session-item">
+                        <div class="session-bar session-purple"></div>
+                        <div class="session-content">
+                            <h4 class="session-title">Curriculum Design Masterclass</h4>
+                            <div class="session-details">
+                                <span class="session-date">May 13, 2025</span>
+                                <span class="session-time">10:00 - 14:00</span>
+                                <span class="session-location">Room 102</span>
+                            </div>
+                            <div class="session-enrollment">18 trainees enrolled</div>
+                            <a href="#" class="session-link">View details</a>
+                        </div>
+                    </div>
+                    
+                    <div class="session-item">
+                        <div class="session-bar session-green"></div>
+                        <div class="session-content">
+                            <h4 class="session-title">Student Engagement Strategies</h4>
+                            <div class="session-details">
+                                <span class="session-date">May 15, 2025</span>
+                                <span class="session-time">13:00 - 15:00</span>
+                                <span class="session-location">Room 305</span>
+                            </div>
+                            <div class="session-enrollment">24 trainees enrolled</div>
+                            <a href="#" class="session-link">View details</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="sessions-footer">
+                    <a href="#" class="view-full-schedule">View full schedule →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Dashboard Styles -->
+<style>
+    .school-dashboard-container {
+        padding: 2rem;
+        max-width: none;
+        margin: 0;
+        width: 100%;
+        min-height: 100vh;
+        background: transparent;
+        overflow: visible;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+        width: 100%;
+    }
+
+    .stat-card {
+        background: white;
+        border-radius: 0.75rem;
+        padding: 1.5rem;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        border: 1px solid #e9ecef;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 140px;
+        border-top: 4px solid transparent;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+    }
+
+    .stat-card.teachers-card {
+        border-top-color: #667eea;
+    }
+
+    .stat-card.students-card {
+        border-top-color: #f093fb;
+    }
+
+    .stat-card.courses-card {
+        border-top-color: #4facfe;
+    }
+
+    .stat-card.enrollments-card {
+        border-top-color: #43e97b;
+    }
+
+    .stat-content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .stat-content h3.stat-number {
+        font-size: 2.25rem;
+        font-weight: 700;
+        color: #2c3e50;
+        margin-bottom: 0.5rem;
+        line-height: 1;
+    }
+
+    .stat-content .stat-label {
+        font-size: 0.75rem;
+        color: #6c757d;
+        margin-bottom: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+    }
+
+    .stat-trend {
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+    }
+
+    .stat-trend .trend-arrow {
+        color: #28a745;
+        font-size: 0.875rem;
+        font-weight: bold;
+    }
+
+    .stat-trend .trend-text {
+        font-size: 0.75rem;
+        color: #28a745;
+        font-weight: 500;
+    }
+
+    .stat-sub-info {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 0.5rem;
+        padding-top: 0.5rem;
+        border-top: 1px solid #e9ecef;
+    }
+
+    .stat-sub-info .sub-label {
+        font-size: 0.7rem;
+        color: #6c757d;
+        font-weight: 500;
+    }
+
+    .stat-sub-info .sub-value {
+        font-size: 0.7rem;
+        color: #667eea;
+        font-weight: 600;
+        text-align: right;
+        flex: 1;
+    }
+
+    .stat-icon {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.25rem;
+        color: white;
+    }
+
+    .teachers-card .stat-icon {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+    }
+
+    .students-card .stat-icon {
+        background: linear-gradient(135deg, #f093fb, #fecfef);
+    }
+
+    .courses-card .stat-icon {
+        background: linear-gradient(135deg, #4facfe, #00f2fe);
+    }
+
+    .enrollments-card .stat-icon {
+        background: linear-gradient(135deg, #43e97b, #38f9d7);
+    }
+
+    .stat-action {
+        position: absolute;
+        bottom: 1rem;
+        right: 1rem;
+    }
+
+    .stat-action .stat-link {
+        color: #6c757d;
+        font-size: 1rem;
+        transition: color 0.3s ease;
+    }
+
+    .stat-action .stat-link:hover {
+        color: #667eea;
+    }
+
+    .summary-section, .quick-actions-section, .recent-activity-section {
+        margin-bottom: 2rem;
+    }
+
+    .section-title {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: #2c3e50;
+        margin-bottom: 1.5rem;
+    }
+
+    .actions-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 2rem;
+        width: 100%;
+        margin-bottom: 3rem;
+    }
+
+    .action-card {
+        background: white;
+        border-radius: 1rem;
+        padding: 2rem;
+        text-align: center;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        border: 1px solid #e9ecef;
+        transition: all 0.3s ease;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 220px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .action-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+    }
+
+    .action-card .action-icon {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.5rem;
+        font-size: 2rem;
+        color: white;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+    }
+
+    .action-card h3.action-title {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #2c3e50;
+        margin-bottom: 0.5rem;
+    }
+
+    .action-card .action-description {
+        color: #6c757d;
+        margin-bottom: 1rem;
+        line-height: 1.4;
+        font-size: 0.9rem;
+    }
+
+    .action-btn {
+        display: inline-block;
+        padding: 0.6rem 1.25rem;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white !important;
+        text-decoration: none !important;
+        border-radius: 0.5rem;
+        font-weight: 600;
+        font-size: 0.9rem;
+        transition: all 0.3s ease;
+        margin-top: auto;
+        border: none;
+        cursor: pointer;
+    }
+
+    .action-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        color: white;
+        text-decoration: none;
+    }
+
+    .action-link {
+        margin-top: auto;
+        text-align: center;
+    }
+
+    .action-link a {
+        color: #007bff;
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 0.9rem;
+        transition: all 0.3s ease;
+    }
+
+    .action-link a:hover {
+        color: #0056b3;
+        text-decoration: underline;
+    }
+
+    /* Button styles for action-btn */
+    button.action-btn {
+        border: none;
+        cursor: pointer;
+        font-family: inherit;
+    }
+
+    button.action-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        color: white;
+    }
+
+    .action-btn-disabled {
+        display: inline-block;
+        padding: 0.6rem 1.25rem;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white !important;
+        text-decoration: none !important;
+        border-radius: 0.5rem;
+        font-weight: 600;
+        font-size: 0.9rem;
+        transition: all 0.3s ease;
+        margin-top: auto;
+        border: none;
+        cursor: default;
+        opacity: 0.7;
+    }
+
+    .activity-list {
+        background: white;
+        border-radius: 1rem;
+        padding: 2rem;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        border: 1px solid #e9ecef;
+        width: 100%;
+    }
+
+    .activity-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+        padding: 1.5rem 0;
+        border-bottom: 1px solid #f8f9fa;
+    }
+
+    .activity-item:last-child {
+        border-bottom: none;
+    }
+
+    .activity-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: #f8f9fa;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.4rem;
+        flex-shrink: 0;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .activity-icon.text-success {
+        background: linear-gradient(135deg, #28a745, #20c997);
+        color: white;
+    }
+
+    .activity-icon.text-info {
+        background: linear-gradient(135deg, #17a2b8, #6f42c1);
+        color: white;
+    }
+
+    .activity-icon.text-warning {
+        background: linear-gradient(135deg, #ffc107, #fd7e14);
+        color: white;
+    }
+
+    .activity-content h4.activity-title {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #2c3e50;
+        margin-bottom: 0.5rem;
+    }
+
+    .activity-content .activity-description {
+        color: #6c757d;
+        margin-bottom: 0.5rem;
+    }
+
+    .activity-time {
+        font-size: 0.85rem;
+        color: #adb5bd;
+    }
+
+    /* Full width layout */
+    .dashboard-header {
+        width: 100%;
+        padding: 0 1rem;
+    }
+
+    .stats-grid {
+        padding: 0 1rem;
+    }
+
+    .quick-actions-section {
+        padding: 0 1rem;
+    }
+
+    .recent-activity-section {
+        padding: 0 1rem;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .school-dashboard-container {
+            padding: 1rem;
+        }
+
+        .dashboard-header {
+            flex-direction: column;
+            gap: 1rem;
+            padding: 0 1rem;
+        }
+
+        .welcome-section h1.dashboard-title {
+            font-size: 2rem;
+        }
+
+        .stats-grid {
+            grid-template-columns: 1fr;
+            padding: 0 1rem;
+        }
+
+        .actions-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+    
+    /* Hide footer for school manager dashboard */
+    #page-footer {
+        display: none !important;
+    }
+    
+    .footer-popover {
+        display: none !important;
+    }
+    
+    .floating-buttons-wrapper {
+        display: none !important;
+    }
+    
+    /* Ensure content goes to bottom */
+    .school-dashboard-container {
+        min-height: 100vh;
+        padding-bottom: 2rem;
+    }
+    
+    /* Hide any other footer elements */
+    footer {
+        display: none !important;
+    }
+    
+    .page-footer {
+        display: none !important;
+    }
+    
+    /* Ensure body doesn't have extra padding for footer */
+    body {
+        margin-bottom: 0 !important;
+        padding-bottom: 0 !important;
+    }
+    
+    /* School Manager Main Content Area with Sidebar */
+    .school-manager-main-content {
+        position: fixed;
+        top: 0;
+        left: 280px;
+        width: calc(100vw - 280px);
+        height: 100vh;
+        background: linear-gradient(135deg, #f8f9ff 0%, #ffffff 100%);
+        overflow-y: auto;
+        z-index: 99;
+        will-change: transform;
+        backface-visibility: hidden;
+        padding-top: 80px;
+        margin-top: 0;
+        padding-left: 0;
+        padding-right: 0;
+    }
+    
+    /* Mobile responsive for sidebar layout */
+    @media (max-width: 768px) {
+        .school-manager-main-content {
+            position: relative;
+            left: 0;
+            width: 100vw;
+            height: auto;
+            min-height: 100vh;
+            padding-top: 20px;
+        }
+    }
+
+    /* Competency Development and Teacher Engagement Styles */
+    .competency-engagement-section {
+        margin-top: 2rem;
+        width: 100%;
+    }
+
+    .competency-engagement-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+        width: 100%;
+        align-items: stretch;
+    }
+
+    /* Competency Development Container */
+    .competency-container {
+        background: white;
+        border-radius: 1rem;
+        padding: 1.5rem;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        border: 1px solid #e9ecef;
+        height: 100%;
+        min-height: 400px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .competency-header {
+        margin-bottom: 1rem;
+    }
+
+    .competency-title {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: #2c3e50;
+        margin: 0;
+    }
+
+    .competency-list {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        flex: 1;
+    }
+
+    .competency-item {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .competency-info {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .competency-name {
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: #2c3e50;
+    }
+
+    .competency-percentage {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: #495057;
+    }
+
+    .progress-bar {
+        width: 100%;
+        height: 6px;
+        background: #e9ecef;
+        border-radius: 3px;
+        overflow: hidden;
+    }
+
+    .progress-fill {
+        height: 100%;
+        border-radius: 4px;
+        transition: width 0.3s ease;
+    }
+
+    .progress-green { background: #28a745; }
+    .progress-blue { background: #007bff; }
+    .progress-purple { background: #6f42c1; }
+    .progress-orange { background: #fd7e14; }
+    .progress-red { background: #dc3545; }
+
+    .competency-footer {
+        text-align: right;
+        margin-top: auto;
+        padding-top: 1rem;
+    }
+
+    .view-detailed-report {
+        color: #007bff;
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 0.875rem;
+    }
+
+    .view-detailed-report:hover {
+        text-decoration: underline;
+    }
+
+    /* Teacher Engagement Container */
+    .engagement-container {
+        background: white;
+        border-radius: 1rem;
+        padding: 1.5rem;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        border: 1px solid #e9ecef;
+        height: 100%;
+        min-height: 400px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .engagement-header {
+        margin-bottom: 1rem;
+    }
+
+    .engagement-title {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: #2c3e50;
+        margin: 0;
+    }
+
+    .engagement-chart {
+        background: #f8f9fa;
+        border-radius: 0.75rem;
+        padding: 1.5rem;
+        margin-bottom: 1rem;
+        text-align: center;
+        border: 1px solid #e9ecef;
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .chart-placeholder {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .chart-icon {
+        width: 50px;
+        height: 50px;
+        background: #e9ecef;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.25rem;
+        color: #6c757d;
+    }
+
+    .chart-text {
+        font-size: 0.8rem;
+        color: #6c757d;
+        margin: 0;
+    }
+
+    .engagement-metrics {
+        display: flex;
+        gap: 0.75rem;
+    }
+
+    .metric-item {
+        flex: 1;
+        padding: 1rem 0.75rem;
+        border-radius: 0.75rem;
+        text-align: center;
+        color: white;
+        font-weight: 600;
+    }
+
+    .metric-blue { background: #007bff; }
+    .metric-purple { background: #6f42c1; }
+    .metric-yellow { background: #ffc107; color: #212529; }
+
+    .metric-percentage {
+        font-size: 1.25rem;
+        font-weight: 700;
+        margin-bottom: 0.25rem;
+    }
+
+    .metric-label {
+        font-size: 0.8rem;
+        font-weight: 500;
+    }
+
+    /* Mobile Responsive for Competency and Engagement */
+    @media (max-width: 1024px) {
+        .competency-engagement-grid {
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .competency-container,
+        .engagement-container {
+            padding: 1.25rem;
+        }
+        
+        .competency-title,
+        .engagement-title {
+            font-size: 1.1rem;
+        }
+        
+        .competency-list {
+            gap: 0.75rem;
+        }
+        
+        .engagement-metrics {
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .metric-item {
+            padding: 0.75rem;
+        }
+        
+        .chart-icon {
+            width: 45px;
+            height: 45px;
+            font-size: 1.1rem;
+        }
+        
+        .chart-text {
+            font-size: 0.75rem;
+        }
+    }
+
+    /* Calendar and Upcoming Sessions Styles */
+    .calendar-sessions-section {
+        margin-top: 2rem;
+        width: 100%;
+    }
+
+    .calendar-sessions-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+        width: 100%;
+    }
+
+    /* Calendar Container */
+    .calendar-container {
+        background: white;
+        border-radius: 1rem;
+        padding: 2rem;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        border: 1px solid #e9ecef;
+    }
+
+    .calendar-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    .calendar-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #2c3e50;
+        margin: 0;
+    }
+
+    .calendar-navigation {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .nav-btn {
+        background: #f8f9fa;
+        border: 1px solid #dee2e6;
+        border-radius: 0.375rem;
+        width: 2rem;
+        height: 2rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-size: 1.2rem;
+        color: #6c757d;
+        transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+        background: #e9ecef;
+        color: #495057;
+    }
+
+    .current-week {
+        font-weight: 600;
+        color: #495057;
+        margin: 0 0.5rem;
+        min-width: 120px;
+        text-align: center;
+    }
+
+    .today-btn {
+        background: #007bff;
+        color: white;
+        border: none;
+        border-radius: 0.375rem;
+        padding: 0.5rem 1rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+    }
+
+    .today-btn:hover {
+        background: #0056b3;
+    }
+
+    .view-toggles {
+        display: flex;
+        gap: 0.25rem;
+    }
+
+    .view-toggle {
+        background: #f8f9fa;
+        border: 1px solid #dee2e6;
+        border-radius: 0.375rem;
+        padding: 0.5rem 1rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        color: #6c757d;
+    }
+
+    .view-toggle.active {
+        background: #007bff;
+        color: white;
+        border-color: #007bff;
+    }
+
+    .view-toggle:hover:not(.active) {
+        background: #e9ecef;
+        color: #495057;
+    }
+
+    /* Calendar Week View */
+    .calendar-week-view {
+        margin-bottom: 1.5rem;
+    }
+
+    .week-header {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .day-header {
+        text-align: center;
+        font-weight: 600;
+        color: #6c757d;
+        padding: 0.75rem 0.5rem;
+        border-radius: 0.5rem;
+        background: #f8f9fa;
+        font-size: 0.875rem;
+    }
+
+    .day-header.selected {
+        background: #007bff;
+        color: white;
+    }
+
+    .week-events {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 0.5rem;
+        min-height: 200px;
+    }
+
+    .day-events {
+        background: #f8f9fa;
+        border-radius: 0.5rem;
+        padding: 0.5rem;
+        min-height: 120px;
+    }
+
+    .event-item {
+        background: white;
+        border-radius: 0.375rem;
+        padding: 0.5rem;
+        margin-bottom: 0.5rem;
+        border-left: 4px solid;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    .event-item:last-child {
+        margin-bottom: 0;
+    }
+
+    .event-time {
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: #6c757d;
+        margin-bottom: 0.25rem;
+    }
+
+    .event-title {
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: #2c3e50;
+        line-height: 1.2;
+    }
+
+    .event-blue { border-left-color: #007bff; }
+    .event-purple { border-left-color: #6f42c1; }
+    .event-green { border-left-color: #28a745; }
+    .event-yellow { border-left-color: #ffc107; }
+    .event-red { border-left-color: #dc3545; }
+
+    .calendar-footer {
+        text-align: right;
+    }
+
+    .view-full-schedule {
+        color: #007bff;
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 0.875rem;
+    }
+
+    .view-full-schedule:hover {
+        text-decoration: underline;
+    }
+
+    /* Upcoming Sessions Container */
+    .upcoming-sessions-container {
+        background: white;
+        border-radius: 1rem;
+        padding: 2rem;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        border: 1px solid #e9ecef;
+    }
+
+    .sessions-header {
+        margin-bottom: 1.5rem;
+    }
+
+    .sessions-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #2c3e50;
+        margin: 0;
+    }
+
+    .sessions-list {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .session-item {
+        display: flex;
+        gap: 1rem;
+        padding: 1.5rem;
+        background: #f8f9fa;
+        border-radius: 0.75rem;
+        border: 1px solid #e9ecef;
+        transition: all 0.2s ease;
+    }
+
+    .session-item:hover {
+        background: #e9ecef;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .session-bar {
+        width: 4px;
+        border-radius: 2px;
+        flex-shrink: 0;
+    }
+
+    .session-bar.session-blue { background: #007bff; }
+    .session-bar.session-red { background: #dc3545; }
+    .session-bar.session-purple { background: #6f42c1; }
+    .session-bar.session-green { background: #28a745; }
+
+    .session-content {
+        flex: 1;
+    }
+
+    .session-title {
+        font-size: 1.125rem;
+        font-weight: 600;
+        color: #2c3e50;
+        margin: 0 0 0.75rem 0;
+        line-height: 1.3;
+    }
+
+    .session-details {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-bottom: 0.75rem;
+        font-size: 0.875rem;
+        color: #6c757d;
+    }
+
+    .session-details span {
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+    }
+
+    .session-details span::before {
+        content: "•";
+        color: #adb5bd;
+        font-weight: bold;
+    }
+
+    .session-details span:first-child::before {
+        display: none;
+    }
+
+    .session-enrollment {
+        font-size: 0.875rem;
+        color: #28a745;
+        font-weight: 500;
+        margin-bottom: 0.75rem;
+    }
+
+    .session-link {
+        color: #007bff;
+        text-decoration: none;
+        font-size: 0.875rem;
+        font-weight: 500;
+    }
+
+    .session-link:hover {
+        text-decoration: underline;
+    }
+
+    .sessions-footer {
+        text-align: right;
+        margin-top: 1.5rem;
+    }
+
+    /* Mobile Responsive for Calendar and Sessions */
+    @media (max-width: 1024px) {
+        .calendar-sessions-grid {
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+        
+        .calendar-header {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 1rem;
+        }
+        
+        .calendar-navigation {
+            justify-content: center;
+        }
+        
+        .view-toggles {
+            justify-content: center;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .calendar-container,
+        .upcoming-sessions-container {
+            padding: 1.5rem;
+        }
+        
+        .week-header,
+        .week-events {
+            grid-template-columns: repeat(7, 1fr);
+            gap: 0.25rem;
+        }
+        
+        .day-header {
+            font-size: 0.75rem;
+            padding: 0.5rem 0.25rem;
+        }
+        
+        .day-events {
+            min-height: 80px;
+            padding: 0.25rem;
+        }
+        
+        .event-item {
+            padding: 0.375rem;
+        }
+        
+        .event-time {
+            font-size: 0.7rem;
+        }
+        
+        .event-title {
+            font-size: 0.8rem;
+        }
+        
+        .session-item {
+            padding: 1rem;
+        }
+        
+        .session-title {
+            font-size: 1rem;
+        }
+        
+        .session-details {
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+    }
+</style>
+
+<!-- Calendar JavaScript -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Force Add Teacher link to work correctly
+    const addTeacherLink = document.getElementById('add-teacher-link');
+    if (addTeacherLink) {
+        addTeacherLink.addEventListener('click', function(e) {
+            e.stopImmediatePropagation();
+            const targetUrl = '{{{config.wwwroot}}}/theme/remui_kids/school_manager/add_teacher.php?v={{timestamp}}';
+            console.log('Add Teacher clicked, navigating to:', targetUrl);
+            window.location.href = targetUrl;
+            return false;
+        });
+    }
+    // Calendar navigation functionality
+    let currentWeek = 0; // 0 = current week, -1 = previous week, 1 = next week
+    
+    // Week navigation
+    window.changeWeek = function(direction) {
+        currentWeek += direction;
+        updateWeekDisplay();
+    };
+    
+    // Go to today
+    window.goToToday = function() {
+        currentWeek = 0;
+        updateWeekDisplay();
+    };
+    
+    // Update week display
+    function updateWeekDisplay() {
+        const today = new Date();
+        const startOfWeek = new Date(today);
+        startOfWeek.setDate(today.getDate() - today.getDay() + 1 + (currentWeek * 7)); // Monday
+        
+        const endOfWeek = new Date(startOfWeek);
+        endOfWeek.setDate(startOfWeek.getDate() + 6); // Sunday
+        
+        const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+        const weekDisplay = `${monthNames[startOfWeek.getMonth()]} ${startOfWeek.getDate()} - ${endOfWeek.getDate()}, ${endOfWeek.getFullYear()}`;
+        
+        document.querySelector('.current-week').textContent = weekDisplay;
+        
+        // Update day headers
+        const dayHeaders = document.querySelectorAll('.day-header');
+        const dayNames = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'];
+        
+        dayHeaders.forEach((header, index) => {
+            const dayDate = new Date(startOfWeek);
+            dayDate.setDate(startOfWeek.getDate() + index);
+            header.textContent = `${dayNames[index]} ${dayDate.getDate()}`;
+            
+            // Highlight today
+            header.classList.remove('selected');
+            if (dayDate.toDateString() === today.toDateString()) {
+                header.classList.add('selected');
+            }
+        });
+    }
+    
+    // View toggle functionality
+    const viewToggles = document.querySelectorAll('.view-toggle');
+    viewToggles.forEach(toggle => {
+        toggle.addEventListener('click', function() {
+            viewToggles.forEach(t => t.classList.remove('active'));
+            this.classList.add('active');
+            
+            const view = this.dataset.view;
+            console.log('Switched to', view, 'view');
+            // Here you would implement the actual view switching logic
+        });
+    });
+    
+    // Initialize calendar
+    updateWeekDisplay();
+    
+    // Session item hover effects
+    const sessionItems = document.querySelectorAll('.session-item');
+    sessionItems.forEach(item => {
+        item.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-2px)';
+        });
+        
+        item.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0)';
+        });
+    });
+    
+    // Event item interactions
+    const eventItems = document.querySelectorAll('.event-item');
+    eventItems.forEach(item => {
+        item.addEventListener('click', function() {
+            const title = this.querySelector('.event-title').textContent;
+            console.log('Event clicked:', title);
+            // Here you would implement event details modal or navigation
+        });
+    });
+    
+    // Session link interactions
+    const sessionLinks = document.querySelectorAll('.session-link');
+    sessionLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const sessionTitle = this.closest('.session-item').querySelector('.session-title').textContent;
+            console.log('Session details requested for:', sessionTitle);
+            // Here you would implement session details modal or navigation
+        });
+    });
+    
+    // Full schedule link interactions
+    const fullScheduleLinks = document.querySelectorAll('.view-full-schedule');
+    fullScheduleLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            console.log('Full schedule requested');
+            // Here you would implement full schedule page navigation
+        });
+    });
+});
+</script>
+
+<!-- Dashboard with sidebar -->
+</div> <!-- End school-dashboard-container -->
+</div> <!-- End school-manager-main-content -->
+
+<!-- Floating Action Buttons -->
+<div class="floating-action-buttons">
+    <!-- Accessibility Button -->
+    <div class="fab fab-accessibility" id="accessibilityFab" title="Accessibility Options">
+        <i class="fa fa-universal-access"></i>
+    </div>
+    
+    <!-- Help Button -->
+    <div class="fab fab-help" id="helpFab" title="Help & Support">
+        <i class="fa fa-question"></i>
+    </div>
+</div>
+
+<!-- Accessibility Panel -->
+<div class="accessibility-panel" id="accessibilityPanel">
+    <div class="accessibility-header">
+        <h3>Accessibility Options</h3>
+        <button class="close-panel" onclick="closeAccessibilityPanel()">
+            <i class="fa fa-times"></i>
+        </button>
+    </div>
+    <div class="accessibility-content">
+        <div class="accessibility-option">
+            <label>
+                <input type="checkbox" id="highContrast" onchange="toggleHighContrast()">
+                High Contrast Mode
+            </label>
+        </div>
+        <div class="accessibility-option">
+            <label>
+                <input type="checkbox" id="largeText" onchange="toggleLargeText()">
+                Large Text
+            </label>
+        </div>
+        <div class="accessibility-option">
+            <label>
+                <input type="checkbox" id="reduceMotion" onchange="toggleReduceMotion()">
+                Reduce Motion
+            </label>
+        </div>
+        <div class="accessibility-option">
+            <label>
+                Font Size: 
+                <input type="range" id="fontSizeSlider" min="12" max="24" value="16" onchange="changeFontSize(this.value)">
+                <span id="fontSizeValue">16px</span>
+            </label>
+        </div>
+    </div>
+</div>
+
+<!-- Help Panel -->
+<div class="help-panel" id="helpPanel">
+    <div class="help-header">
+        <h3>Help & Support</h3>
+        <button class="close-panel" onclick="closeHelpPanel()">
+            <i class="fa fa-times"></i>
+        </button>
+    </div>
+    <div class="help-content">
+        <div class="help-section">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="#" onclick="showHelp('dashboard')">Dashboard Guide</a></li>
+                <li><a href="#" onclick="showHelp('teachers')">Teacher Management</a></li>
+                <li><a href="#" onclick="showHelp('students')">Student Management</a></li>
+                <li><a href="#" onclick="showHelp('courses')">Course Management</a></li>
+            </ul>
+        </div>
+        <div class="help-section">
+            <h4>Support</h4>
+            <ul>
+                <li><a href="mailto:support@kodeit.com">Email Support</a></li>
+                <li><a href="#" onclick="showHelp('faq')">FAQ</a></li>
+                <li><a href="#" onclick="showHelp('tutorials')">Video Tutorials</a></li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<style>
+/* Floating Action Buttons */
+.floating-action-buttons {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.fab {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease;
+    font-size: 20px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.fab:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+.fab-accessibility {
+    background: linear-gradient(135deg, #6c757d, #495057);
+}
+
+.fab-help {
+    background: linear-gradient(135deg, #6f42c1, #5a359a);
+}
+
+.fab::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    transform: scale(0);
+    transition: transform 0.3s ease;
+}
+
+.fab:active::before {
+    transform: scale(1);
+}
+
+/* Accessibility Panel */
+.accessibility-panel {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    z-index: 1001;
+    width: 400px;
+    max-width: 90vw;
+    display: none;
+    animation: panelSlideIn 0.3s ease-out;
+}
+
+.accessibility-header {
+    background: linear-gradient(135deg, #6c757d, #495057);
+    color: white;
+    padding: 20px;
+    border-radius: 15px 15px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.accessibility-header h3 {
+    margin: 0;
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+.close-panel {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 50%;
+    transition: background 0.3s ease;
+}
+
+.close-panel:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.accessibility-content {
+    padding: 25px;
+}
+
+.accessibility-option {
+    margin-bottom: 20px;
+}
+
+.accessibility-option label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 500;
+    color: #2c3e50;
+    cursor: pointer;
+}
+
+.accessibility-option input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #6c757d;
+}
+
+.accessibility-option input[type="range"] {
+    width: 100px;
+    margin: 0 10px;
+    accent-color: #6c757d;
+}
+
+#fontSizeValue {
+    font-weight: 600;
+    color: #6c757d;
+    min-width: 40px;
+}
+
+/* Help Panel */
+.help-panel {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    z-index: 1001;
+    width: 400px;
+    max-width: 90vw;
+    display: none;
+    animation: panelSlideIn 0.3s ease-out;
+}
+
+.help-header {
+    background: linear-gradient(135deg, #6f42c1, #5a359a);
+    color: white;
+    padding: 20px;
+    border-radius: 15px 15px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.help-header h3 {
+    margin: 0;
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+.help-content {
+    padding: 25px;
+}
+
+.help-section {
+    margin-bottom: 25px;
+}
+
+.help-section h4 {
+    color: #2c3e50;
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.help-section ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.help-section li {
+    margin-bottom: 10px;
+}
+
+.help-section a {
+    color: #6f42c1;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.help-section a:hover {
+    color: #5a359a;
+    text-decoration: underline;
+}
+
+/* Panel Animations */
+@keyframes panelSlideIn {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -60%);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+}
+
+/* Accessibility Features */
+.high-contrast {
+    filter: contrast(150%) brightness(120%);
+}
+
+.large-text {
+    font-size: 1.2em !important;
+}
+
+.large-text h1, .large-text h2, .large-text h3 {
+    font-size: 1.5em !important;
+}
+
+.reduce-motion * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+}
+
+/* Overlay */
+.panel-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    display: none;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .floating-action-buttons {
+        right: 15px;
+        bottom: 15px;
+    }
+    
+    .fab {
+        width: 50px;
+        height: 50px;
+        font-size: 18px;
+    }
+    
+    .accessibility-panel,
+    .help-panel {
+        width: 95vw;
+        margin: 0 2.5vw;
+    }
+}
+</style>
+
+<script>
+// Floating Action Button functionality
+document.addEventListener('DOMContentLoaded', function() {
+    const accessibilityFab = document.getElementById('accessibilityFab');
+    const helpFab = document.getElementById('helpFab');
+    const accessibilityPanel = document.getElementById('accessibilityPanel');
+    const helpPanel = document.getElementById('helpPanel');
+    
+    // Accessibility button click
+    accessibilityFab.addEventListener('click', function() {
+        helpPanel.style.display = 'none';
+        accessibilityPanel.style.display = 'block';
+        createOverlay();
+    });
+    
+    // Help button click
+    helpFab.addEventListener('click', function() {
+        accessibilityPanel.style.display = 'none';
+        helpPanel.style.display = 'block';
+        createOverlay();
+    });
+    
+    // Close panels when clicking outside
+    document.addEventListener('click', function(e) {
+        if (!accessibilityPanel.contains(e.target) && !accessibilityFab.contains(e.target)) {
+            accessibilityPanel.style.display = 'none';
+        }
+        if (!helpPanel.contains(e.target) && !helpFab.contains(e.target)) {
+            helpPanel.style.display = 'none';
+        }
+        if (accessibilityPanel.style.display === 'none' && helpPanel.style.display === 'none') {
+            removeOverlay();
+        }
+    });
+});
+
+function createOverlay() {
+    if (!document.querySelector('.panel-overlay')) {
+        const overlay = document.createElement('div');
+        overlay.className = 'panel-overlay';
+        document.body.appendChild(overlay);
+    }
+}
+
+function removeOverlay() {
+    const overlay = document.querySelector('.panel-overlay');
+    if (overlay) {
+        overlay.remove();
+    }
+}
+
+function closeAccessibilityPanel() {
+    document.getElementById('accessibilityPanel').style.display = 'none';
+    removeOverlay();
+}
+
+function closeHelpPanel() {
+    document.getElementById('helpPanel').style.display = 'none';
+    removeOverlay();
+}
+
+// Accessibility functions
+function toggleHighContrast() {
+    const checkbox = document.getElementById('highContrast');
+    if (checkbox.checked) {
+        document.body.classList.add('high-contrast');
+        localStorage.setItem('highContrast', 'true');
+    } else {
+        document.body.classList.remove('high-contrast');
+        localStorage.setItem('highContrast', 'false');
+    }
+}
+
+function toggleLargeText() {
+    const checkbox = document.getElementById('largeText');
+    if (checkbox.checked) {
+        document.body.classList.add('large-text');
+        localStorage.setItem('largeText', 'true');
+    } else {
+        document.body.classList.remove('large-text');
+        localStorage.setItem('largeText', 'false');
+    }
+}
+
+function toggleReduceMotion() {
+    const checkbox = document.getElementById('reduceMotion');
+    if (checkbox.checked) {
+        document.body.classList.add('reduce-motion');
+        localStorage.setItem('reduceMotion', 'true');
+    } else {
+        document.body.classList.remove('reduce-motion');
+        localStorage.setItem('reduceMotion', 'false');
+    }
+}
+
+function changeFontSize(size) {
+    document.documentElement.style.fontSize = size + 'px';
+    document.getElementById('fontSizeValue').textContent = size + 'px';
+    localStorage.setItem('fontSize', size);
+}
+
+// Help functions
+function showHelp(topic) {
+    const helpMessages = {
+        dashboard: 'Dashboard shows overview of your school with key statistics and quick access to main features.',
+        teachers: 'Teacher Management allows you to view, add, edit, and manage all teachers in your school.',
+        students: 'Student Management helps you manage student enrollments, view progress, and handle student data.',
+        courses: 'Course Management lets you view all courses available for your school and manage course content.',
+        faq: 'Frequently Asked Questions will be available soon. Contact support for immediate assistance.',
+        tutorials: 'Video tutorials are being prepared. Check back soon for comprehensive guides.'
+    };
+    
+    alert(helpMessages[topic] || 'Help information not available for this topic.');
+}
+
+// Load saved accessibility preferences
+document.addEventListener('DOMContentLoaded', function() {
+    // Load high contrast
+    if (localStorage.getItem('highContrast') === 'true') {
+        document.getElementById('highContrast').checked = true;
+        document.body.classList.add('high-contrast');
+    }
+    
+    // Load large text
+    if (localStorage.getItem('largeText') === 'true') {
+        document.getElementById('largeText').checked = true;
+        document.body.classList.add('large-text');
+    }
+    
+    // Load reduce motion
+    if (localStorage.getItem('reduceMotion') === 'true') {
+        document.getElementById('reduceMotion').checked = true;
+        document.body.classList.add('reduce-motion');
+    }
+    
+    // Load font size
+    const savedFontSize = localStorage.getItem('fontSize');
+    if (savedFontSize) {
+        document.documentElement.style.fontSize = savedFontSize + 'px';
+        document.getElementById('fontSizeValue').textContent = savedFontSize + 'px';
+        document.getElementById('fontSizeSlider').value = savedFontSize;
+    }
+});
+</script>
+
+{{> theme_remui/common_end}}

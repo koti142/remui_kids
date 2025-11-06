@@ -1,0 +1,902 @@
+{{!
+    School Manager Sidebar Template for remui_kids theme
+    
+    This template provides a reusable sidebar navigation for all school manager pages.
+}}
+
+<!-- School Manager Sidebar Navigation -->
+<div class="school-manager-sidebar">
+    <div class="sidebar-content">
+        <!-- Green Header Section -->
+        <div class="sidebar-header">
+            <div class="header-icon">
+                <i class="fa fa-graduation-cap"></i>
+            </div>
+            <div class="header-title">{{{company_name}}}</div>
+            <div class="header-subtitle">{{{user_info.fullname}}}</div>
+            <div class="header-badge">School Manager</div>
+        </div>
+
+    <!-- Navigation Menu Section (White Background) -->
+    <div class="sidebar-navigation">
+        <!-- Debug: Sidebar loaded -->
+        <script>console.log('School Manager Sidebar loaded successfully');</script>
+        <nav class="sidebar-menu">
+            <!-- Main Navigation -->
+            <ul class="nav-list">
+                <li class="nav-item {{#dashboard_active}}active{{/dashboard_active}}">
+                    <a href="{{{config.wwwroot}}}/my/" class="nav-link dashboard-link">
+                        <i class="fa fa-globe nav-icon"></i>
+                        <span class="nav-text">School Admin Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item {{#teachers_active}}active{{/teachers_active}}">
+                    <a href="{{{config.wwwroot}}}/theme/remui_kids/teacher_management.php" class="nav-link">
+                        <i class="fa fa-chalkboard-teacher nav-icon"></i>
+                        <span class="nav-text">Teacher Management</span>
+                    </a>
+                </li>
+                <li class="nav-item {{#students_active}}active{{/students_active}}">
+                    <a href="{{{config.wwwroot}}}/theme/remui_kids/student_management.php" class="nav-link">
+                        <i class="fa fa-user-graduate nav-icon"></i>
+                        <span class="nav-text">Student Management</span>
+                    </a>
+                </li>
+            </ul>
+
+            <!-- Management Section -->
+            <div class="nav-section">
+                <h3 class="section-title">MANAGEMENT</h3>
+                <ul class="nav-list">
+                    <li class="nav-item {{#courses_active}}active{{/courses_active}}">
+                        <a href="{{{config.wwwroot}}}/theme/remui_kids/course_management.php" class="nav-link">
+                            <i class="fa fa-book nav-icon"></i>
+                            <span class="nav-text">Course Management</span>
+                        </a>
+                    </li>
+                    <li class="nav-item {{#enrollments_active}}active{{/enrollments_active}}">
+                        <a href="{{{config.wwwroot}}}/theme/remui_kids/school_manager/enrollments.php" class="nav-link" onclick="console.log('Enrollments link clicked');">
+                            <i class="fa fa-user-plus nav-icon"></i>
+                            <span class="nav-text">Enrollments</span>
+                        </a>
+                    </li>
+                    <li class="nav-item {{#bulk_download_active}}active{{/bulk_download_active}}">
+                        <a href="{{{config.wwwroot}}}/theme/remui_kids/bulk_download.php" class="nav-link">
+                            <i class="fa fa-download nav-icon"></i>
+                            <span class="nav-text">Bulk Download</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+
+             <!-- Reports Section -->
+            <div class="nav-section">
+                <h3 class="section-title">Reports</h3>
+                <ul class="nav-list">
+                    <li class="nav-item {{#reports_active}}active{{/reports_active}}">
+                        <a href="{{{config.wwwroot}}}/theme/remui_kids/school_manager/reports.php" class="nav-link">
+                            <i class="fa fa-file-alt nav-icon"></i>
+                            <span class="nav-text">User Reports</span>
+                        </a>
+                    </li>
+                    <li class="nav-item {{#course_reports_active}}active{{/course_reports_active}}">
+                        <a href="{{{config.wwwroot}}}/theme/remui_kids/school_manager/course_reports.php" class="nav-link">
+                            <i class="fa fa-book-open nav-icon"></i>
+                            <span class="nav-text">Course Reports</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Settings Section -->
+            <div class="nav-section">
+                <h3 class="section-title">SYSTEM</h3>
+                <ul class="nav-list">
+                    <li class="nav-item {{#settings_active}}active{{/settings_active}}">
+                        <a href="{{{config.wwwroot}}}/theme/remui_kids/school_manager_settings.php" class="nav-link">
+                            <i class="fa fa-cog nav-icon"></i>
+                            <span class="nav-text">Settings</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- School Manager Sidebar Styles - Updated: 2025-01-13 14:30 -->
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+    
+    /* Ensure sidebar is always visible and properly positioned */
+    * {
+        box-sizing: border-box;
+    }
+    
+    body {
+        margin: 0;
+        padding: 0;
+    }
+    
+    /* Force sidebar to display properly - Enhanced for deployment issues */
+    .school-manager-sidebar {
+        visibility: visible !important;
+        opacity: 1 !important;
+        display: flex !important;
+        position: fixed !important;
+        top: 81px !important;
+        left: 0 !important;
+        width: 280px !important;
+        height: calc(100vh - 81px) !important;
+        background: white !important;
+        z-index: 99999 !important;
+        overflow: hidden !important;
+        font-family: 'Inter', 'Segoe UI', 'Roboto', sans-serif !important;
+        box-shadow: 2px 0 15px rgba(0, 0, 0, 0.15) !important;
+        flex-direction: column !important;
+        transition: transform 0.3s ease !important;
+        transform: translateX(0) !important;
+    }
+
+    /* Override any conflicting styles */
+    body .school-manager-sidebar,
+    html .school-manager-sidebar,
+    .page .school-manager-sidebar,
+    .region-main .school-manager-sidebar {
+        visibility: visible !important;
+        opacity: 1 !important;
+        display: flex !important;
+        position: fixed !important;
+        top: 81px !important;
+        left: 0 !important;
+        width: 280px !important;
+        height: calc(100vh - 81px) !important;
+        background: white !important;
+        z-index: 99999 !important;
+        overflow: hidden !important;
+        font-family: 'Inter', 'Segoe UI', 'Roboto', sans-serif !important;
+        box-shadow: 2px 0 15px rgba(0, 0, 0, 0.15) !important;
+        flex-direction: column !important;
+        transition: transform 0.3s ease !important;
+        transform: translateX(0) !important;
+    }
+
+    /* School Header Section */
+    .sidebar-header {
+        background: #d4edda;
+        padding: 1.25rem 1rem;
+        text-align: center;
+        color: #2c3e50;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .sidebar-header::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+        transition: left 0.6s ease;
+    }
+
+    .sidebar-header:hover::before {
+        left: 100%;
+    }
+
+    .sidebar-header:hover {
+        background: #c3e6cb;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Header Components - Matching the new design */
+    .header-icon {
+        width: 60px;
+        height: 60px;
+        margin: 0 auto 15px;
+        background: #e9ecef;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.8rem;
+        color: #6c757d;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+    }
+
+    .header-icon:hover {
+        background: #dee2e6;
+        transform: scale(1.05);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .header-icon i {
+        font-size: 1.8rem;
+    }
+
+    .header-title {
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: #2c3e50;
+        text-align: center;
+        margin: 0 0 8px 0;
+        line-height: 1.3;
+        padding: 0 10px;
+        transition: all 0.3s ease;
+    }
+
+    .header-title:hover {
+        color: #1a252f;
+        transform: scale(1.02);
+    }
+
+    .header-subtitle {
+        font-size: 0.9rem;
+        color: #495057;
+        text-align: center;
+        margin: 0 0 12px 0;
+        font-weight: 500;
+        transition: all 0.3s ease;
+    }
+
+    .header-subtitle:hover {
+        color: #2c3e50;
+    }
+
+    .header-badge {
+        background: #007bff;
+        color: white;
+        padding: 6px 18px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        text-align: center;
+        display: inline-block;
+        border: 1px solid #0056b3;
+        box-shadow: 0 2px 6px rgba(0, 123, 255, 0.3);
+        transition: all 0.3s ease;
+        cursor: default;
+    }
+
+    .header-badge:hover {
+        background: #0056b3;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 123, 255, 0.4);
+    }
+
+    .school-info {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+        animation: slideInFromTop 0.6s ease-out;
+    }
+
+    @keyframes slideInFromTop {
+        from {
+            opacity: 0;
+            transform: translateY(-30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .school-logo {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        background: rgba(255, 255, 255, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .school-logo .logo-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .school-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: #e9ecef;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.25rem;
+        color: #6c757d;
+        border: 2px solid #dee2e6;
+        transition: all 0.3s ease;
+        animation: pulse 2s infinite;
+    }
+
+    .school-icon:hover {
+        transform: scale(1.1) rotate(5deg);
+        background: #007bff;
+        color: white;
+        border-color: #0056b3;
+        box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+    }
+
+    @keyframes pulse {
+        0% {
+            box-shadow: 0 0 0 0 rgba(0, 123, 255, 0.4);
+        }
+        70% {
+            box-shadow: 0 0 0 10px rgba(0, 123, 255, 0);
+        }
+        100% {
+            box-shadow: 0 0 0 0 rgba(0, 123, 255, 0);
+        }
+    }
+
+    .school-name {
+        font-size: 1.1rem;
+        font-weight: 700;
+        margin: 0;
+        color: #2c3e50;
+        line-height: 1.3;
+        transition: all 0.3s ease;
+        animation: fadeInUp 0.8s ease-out;
+    }
+
+    .school-name:hover {
+        color: #007bff;
+        transform: scale(1.05);
+    }
+
+    .manager-name {
+        font-size: 0.9rem;
+        margin: 0;
+        color: #495057;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        animation: fadeInUp 0.8s ease-out 0.2s both;
+    }
+
+    .manager-name:hover {
+        color: #007bff;
+        transform: translateX(5px);
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .role-badge {
+        background: #007bff;
+        padding: 0.3rem 0.75rem;
+        border-radius: 15px;
+        border: 1px solid #0056b3;
+        margin-top: 0.25rem;
+        transition: all 0.3s ease;
+        animation: fadeInUp 0.8s ease-out 0.4s both;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .role-badge::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+        transition: left 0.5s ease;
+    }
+
+    .role-badge:hover::before {
+        left: 100%;
+    }
+
+    .role-badge:hover {
+        background: #0056b3;
+        transform: scale(1.05) translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+    }
+
+    .badge-text {
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: white;
+        transition: all 0.3s ease;
+    }
+
+    /* Navigation Section */
+    .sidebar-navigation {
+        padding: 1.5rem 0;
+        background: white;
+        flex: 1;
+        overflow-y: auto;
+        overflow-x: hidden;
+        min-height: 0; /* Allow flex shrinking */
+    }
+    
+    .sidebar-menu {
+        width: 100%;
+        height: 100%;
+    }
+
+    .section-title {
+        font-size: 0.6rem !important;
+        font-weight: 500 !important;
+        color: #9ca3af !important;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+        margin: 0 0 0.5rem 0 !important;
+        padding: 0 1.5rem;
+        line-height: 1.2 !important;
+    }
+
+    .nav-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .nav-item {
+        margin: 0;
+    }
+
+    .nav-link {
+        display: flex;
+        align-items: center;
+        padding: 0.875rem 1.5rem;
+        color: #495057;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        border-left: 3px solid transparent;
+        font-weight: 500;
+        font-size: 0.85rem;
+    }
+
+    .nav-link:hover {
+        background: #f8f9fa;
+        color: #007cba;
+        text-decoration: none;
+        border-left-color: #007cba;
+    }
+
+    /* Default active state for regular menu items */
+    .nav-item.active .nav-link {
+        background: #e3f2fd;
+        color: #007cba;
+        border-left-color: #007cba;
+        font-weight: 600;
+        font-size: 0.85rem;
+    }
+    
+    /* Special styling for active School Admin Dashboard */
+    .nav-item.active .nav-link.dashboard-link {
+        background: #e3f2fd;
+        color: #007cba;
+        border-left-color: #007cba;
+        font-weight: 700;
+        font-size: 0.9rem;
+    }
+    
+    /* Styling for active management menu items */
+    .nav-item.active .nav-link:not(.dashboard-link) {
+        background: #f0f8ff;
+        color: #17a2b8;
+        border-left-color: #17a2b8;
+        font-weight: 600;
+        font-size: 0.85rem;
+    }
+
+    .nav-icon {
+        width: 20px;
+        margin-right: 0.875rem;
+        font-size: 1rem;
+        text-align: center;
+    }
+
+    .nav-text {
+        flex: 1;
+        font-size: 0.85rem;
+    }
+
+    /* Scrollbar Styling */
+    .sidebar-navigation::-webkit-scrollbar {
+        width: 4px;
+    }
+
+    .sidebar-navigation::-webkit-scrollbar-track {
+        background: #f1f1f1;
+    }
+
+    .sidebar-navigation::-webkit-scrollbar-thumb {
+        background: #c1c1c1;
+        border-radius: 2px;
+    }
+
+    .sidebar-navigation::-webkit-scrollbar-thumb:hover {
+        background: #a8a8a8;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .school-manager-sidebar {
+            width: 100%;
+            top: 81px;
+            height: calc(100vh - 81px);
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+
+        .school-manager-sidebar.mobile-open {
+            transform: translateX(0);
+        }
+
+        .sidebar-header {
+            padding: 1rem 0.75rem;
+            background: #d4edda;
+            color: #2c3e50;
+        }
+
+        .header-icon {
+            width: 50px;
+            height: 50px;
+            margin: 0 auto 12px;
+            font-size: 1.5rem;
+        }
+
+        .header-icon i {
+            font-size: 1.5rem;
+        }
+
+        .header-title {
+            font-size: 1rem;
+            padding: 0 8px;
+        }
+
+        .header-subtitle {
+            font-size: 0.85rem;
+            margin: 0 0 10px 0;
+        }
+
+        .header-badge {
+            font-size: 0.75rem;
+            padding: 5px 15px;
+        }
+
+        .school-logo, .school-icon {
+            width: 40px;
+            height: 40px;
+        }
+
+        .school-icon {
+            font-size: 1rem;
+            background: #e9ecef;
+            color: #6c757d;
+            border: 2px solid #dee2e6;
+        }
+
+        .school-name {
+            font-size: 1rem;
+            color: #2c3e50;
+        }
+
+        .manager-name {
+            font-size: 0.85rem;
+            color: #495057;
+        }
+
+        .badge-text {
+            font-size: 0.7rem;
+            color: white;
+        }
+
+        .nav-link {
+            padding: 1rem 1.5rem;
+            font-size: 0.8rem;
+        }
+        
+        .section-title {
+            font-size: 0.55rem;
+        }
+    }
+
+    /* Animation for active states */
+    .nav-link {
+        position: relative;
+        overflow: hidden;
+    }
+
+    .nav-link::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+        transition: left 0.5s;
+    }
+
+    .nav-link:hover::before {
+        left: 100%;
+    }
+    
+    /* Debug and ensure proper display */
+    .school-manager-sidebar * {
+        box-sizing: border-box;
+    }
+    
+    /* Ensure all text is visible */
+    .school-manager-sidebar {
+        color: #333 !important;
+    }
+    
+    /* Force section titles to be small */
+    .school-manager-sidebar .section-title,
+    .school-manager-sidebar h3.section-title {
+        font-size: 0.6rem !important;
+        font-weight: 500 !important;
+        color: #9ca3af !important;
+        text-transform: uppercase !important;
+        letter-spacing: 0.3px !important;
+        margin: 0 0 0.5rem 0 !important;
+        padding: 0 1.5rem !important;
+        line-height: 1.2 !important;
+    }
+    
+    /* Make sure icons are visible */
+    .nav-icon {
+        display: inline-block !important;
+        visibility: visible !important;
+    }
+    
+    /* Ensure proper text rendering */
+    .nav-text, .school-name, .manager-name, .badge-text, .section-title {
+        display: inline-block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+
+    /* Additional deployment fixes */
+    .school-manager-sidebar * {
+        box-sizing: border-box !important;
+    }
+
+    /* Prevent any parent elements from hiding the sidebar */
+    body, html, .page, .region-main, .main-content, .content {
+        overflow-x: visible !important;
+    }
+
+    /* Ensure sidebar is above all other elements */
+    .school-manager-sidebar {
+        z-index: 999999 !important;
+        position: fixed !important;
+        top: 81px !important;
+        left: 0 !important;
+        width: 280px !important;
+        height: calc(100vh - 81px) !important;
+        background: white !important;
+        display: flex !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        transform: translateX(0) !important;
+    }
+
+    /* Override any theme or framework styles that might hide the sidebar */
+    .theme-remui .school-manager-sidebar,
+    .theme-remui_kids .school-manager-sidebar,
+    .path-admin .school-manager-sidebar,
+    .path-my .school-manager-sidebar {
+        display: flex !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        position: fixed !important;
+        top: 81px !important;
+        left: 0 !important;
+        width: 280px !important;
+        height: calc(100vh - 81px) !important;
+        background: white !important;
+        z-index: 999999 !important;
+        transform: translateX(0) !important;
+    }
+</style>
+
+<!-- Enhanced Sidebar Display Script - Fixed for deployment issues -->
+<script>
+    // Enhanced sidebar initialization with multiple fallbacks
+    function initializeSidebar() {
+        const sidebar = document.querySelector('.school-manager-sidebar');
+        if (sidebar) {
+            // Force all display properties with !important
+            sidebar.style.setProperty('display', 'flex', 'important');
+            sidebar.style.setProperty('visibility', 'visible', 'important');
+            sidebar.style.setProperty('opacity', '1', 'important');
+            sidebar.style.setProperty('position', 'fixed', 'important');
+            sidebar.style.setProperty('top', '81px', 'important');
+            sidebar.style.setProperty('left', '0', 'important');
+            sidebar.style.setProperty('width', '280px', 'important');
+            sidebar.style.setProperty('height', 'calc(100vh - 81px)', 'important');
+            sidebar.style.setProperty('z-index', '99999', 'important');
+            sidebar.style.setProperty('background', 'white', 'important');
+            sidebar.style.setProperty('transform', 'translateX(0)', 'important');
+            
+            // Remove any classes that might hide the sidebar
+            sidebar.classList.remove('hidden', 'd-none', 'invisible');
+            sidebar.classList.add('visible', 'd-flex');
+            
+            console.log('✅ School Manager Sidebar initialized successfully');
+            return true;
+        } else {
+            console.error('❌ School Manager Sidebar element not found!');
+            return false;
+        }
+    }
+
+    // Multiple initialization attempts
+    document.addEventListener('DOMContentLoaded', function() {
+        // First attempt
+        if (!initializeSidebar()) {
+            // Retry after a short delay
+            setTimeout(function() {
+                if (!initializeSidebar()) {
+                    // Final retry after longer delay
+                    setTimeout(initializeSidebar, 1000);
+                }
+            }, 100);
+        }
+    });
+
+    // Also try when window loads
+    window.addEventListener('load', function() {
+        setTimeout(initializeSidebar, 50);
+    });
+
+    // Retry initialization if sidebar is still not visible
+    function checkSidebarVisibility() {
+        // Check if sidebar should be hidden (profile pages, modals open, etc.)
+        if (window.hideSidebar || window.isModalOpen || document.body.hasAttribute('data-hide-sidebar')) {
+            console.log('ℹ️ Sidebar intentionally hidden (profile page or modal open)');
+            return;
+        }
+        
+        const sidebar = document.querySelector('.school-manager-sidebar');
+        if (sidebar) {
+            const computedStyle = window.getComputedStyle(sidebar);
+            if (computedStyle.display === 'none' || computedStyle.visibility === 'hidden' || computedStyle.opacity === '0') {
+                console.log('⚠️ Sidebar is hidden, reinitializing...');
+                initializeSidebar();
+            }
+        }
+    }
+
+    // Check sidebar visibility periodically
+    setInterval(checkSidebarVisibility, 2000);
+    
+    // Mobile menu toggle functionality
+    function toggleMobileSidebar() {
+        const sidebar = document.querySelector('.school-manager-sidebar');
+        if (sidebar) {
+            sidebar.classList.toggle('mobile-open');
+        }
+    }
+
+    // Close sidebar when clicking outside on mobile
+    document.addEventListener('click', function(event) {
+        const sidebar = document.querySelector('.school-manager-sidebar');
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        
+        if (window.innerWidth <= 768 && sidebar && !sidebar.contains(event.target) && !mobileMenuBtn?.contains(event.target)) {
+            sidebar.classList.remove('mobile-open');
+        }
+    });
+
+    // Handle window resize
+    window.addEventListener('resize', function() {
+        const sidebar = document.querySelector('.school-manager-sidebar');
+        if (window.innerWidth > 768 && sidebar) {
+            sidebar.classList.remove('mobile-open');
+        }
+    });
+
+    // Force sidebar display on any page navigation
+    document.addEventListener('click', function(event) {
+        if (event.target.tagName === 'A' && event.target.href) {
+            setTimeout(initializeSidebar, 100);
+        }
+    });
+
+    // Modal handling - hide sidebar when modals open, show when they close
+    function setupModalHandling() {
+        // Watch for modal dialogs opening/closing
+        const observer = new MutationObserver(function(mutations) {
+            mutations.forEach(function(mutation) {
+                mutation.addedNodes.forEach(function(node) {
+                    if (node.nodeType === 1) { // Element node
+                        // Check if it's a modal or contains a modal
+                        const isModal = node.classList && (
+                            node.classList.contains('modal') ||
+                            node.classList.contains('moodle-dialogue-base') ||
+                            node.id === 'enrollModal' ||
+                            node.id === 'profileModal' ||
+                            node.style.position === 'fixed'
+                        );
+                        
+                        const hasModal = node.querySelector && (
+                            node.querySelector('.modal') ||
+                            node.querySelector('.moodle-dialogue-base') ||
+                            node.querySelector('#enrollModal') ||
+                            node.querySelector('#profileModal')
+                        );
+                        
+                        if (isModal || hasModal) {
+                            // Modal opened - hide sidebar
+                            window.isModalOpen = true;
+                            const sidebar = document.querySelector('.school-manager-sidebar');
+                            if (sidebar) {
+                                sidebar.style.setProperty('display', 'none', 'important');
+                            }
+                            console.log('🔒 Modal opened - sidebar hidden');
+                        }
+                    }
+                });
+                
+                mutation.removedNodes.forEach(function(node) {
+                    if (node.nodeType === 1) {
+                        const wasModal = node.classList && (
+                            node.classList.contains('modal') ||
+                            node.classList.contains('moodle-dialogue-base') ||
+                            node.id === 'enrollModal' ||
+                            node.id === 'profileModal'
+                        );
+                        
+                        if (wasModal) {
+                            // Modal closed - show sidebar (unless on profile page)
+                            window.isModalOpen = false;
+                            if (!window.hideSidebar && !document.body.hasAttribute('data-hide-sidebar')) {
+                                const sidebar = document.querySelector('.school-manager-sidebar');
+                                if (sidebar) {
+                                    initializeSidebar();
+                                }
+                                console.log('🔓 Modal closed - sidebar restored');
+                            }
+                        }
+                    }
+                });
+            });
+        });
+        
+        // Start observing the document body for modal additions/removals
+        observer.observe(document.body, {
+            childList: true,
+            subtree: true
+        });
+        
+        console.log('👁️ Modal observer initialized');
+    }
+    
+    // Initialize modal handling when DOM is ready
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', setupModalHandling);
+    } else {
+        setupModalHandling();
+    }
+</script>
+
